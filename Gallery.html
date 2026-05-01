@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Gallery</title>
+<style>
+body {font-family: Arial; margin:0; background:#111; color:white;}
+.gallery {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; padding:20px;}
+.gallery img {width:100%; cursor:pointer; transition:0.3s; border-radius:10px;}
+.gallery img:hover {transform:scale(1.05);}
+.lightbox {position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); display:none; justify-content:center; align-items:center;}
+.lightbox img {max-width:80%;}
+.close {position:absolute; top:20px; right:30px; font-size:30px; cursor:pointer;}
+</style>
+</head>
+<body>
+<h2 style="text-align:center">Image Gallery</h2>
+<div class="gallery">
+<img src="https://picsum.photos/300?1" onclick="openImg(this.src)">
+<img src="https://picsum.photos/300?2" onclick="openImg(this.src)">
+<img src="https://picsum.photos/300?3" onclick="openImg(this.src)">
+<img src="https://picsum.photos/300?4" onclick="openImg(this.src)">
+</div>
+
+<div class="lightbox" id="lightbox">
+<span class="close" onclick="closeImg()">&times;</span>
+<img id="lightImg">
+</div>
+
+<script>
+function openImg(src){
+ document.getElementById('lightbox').style.display='flex';
+ document.getElementById('lightImg').src=src;
+}
+function closeImg(){
+ document.getElementById('lightbox').style.display='none';
+}
+</script>
+</body>
+</html>
